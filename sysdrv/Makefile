@@ -430,6 +430,12 @@ endif
 		CROSS_COMPILE=$(CROSS_COMPILE) $(KERNEL_CFG) $(KERNEL_CFG_FRAGMENT) || exit 1
 	$(MAKE) O=$(SYSDRV_KERNEL_OBJS_OUTPUT_DIR) -C $(KERNEL_DIR) ARCH=$(ARCH) \
 		CROSS_COMPILE=$(CROSS_COMPILE) $(KERNEL_DTS:dts=img) BOOT_ITS=$(KERNEL_DIR)/boot.its -j$(SYSDRV_JOBS) || exit 1
+ifneq ($(findstring jetkvm,$(KERNEL_CFG)),)
+	$(SYSDRV_DIR)/../scripts/check_kernel_layout.sh \
+		$(SYSDRV_KERNEL_OBJS_OUTPUT_DIR)/arch/$(ARCH)/boot/Image \
+		$(SYSDRV_KERNEL_OBJS_OUTPUT_DIR)/arch/$(ARCH)/boot/zImage \
+		$(UBOOT_DIR)/include/configs/rv1106_common.h
+endif
 ifeq ($(SYSDRV_DRIVER_MODULE), y)
 	$(call MACRO_CLEAN_DRIVER_MODULE, rockit-ko)
 	$(call MACRO_CLEAN_DRIVER_MODULE, kmpp)
