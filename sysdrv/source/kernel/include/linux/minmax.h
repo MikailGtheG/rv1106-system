@@ -144,4 +144,11 @@
 #define swap(a, b) \
 	do { typeof(a) __tmp = (a); (a) = (b); (b) = __tmp; } while (0)
 
+/*
+ * Use these carefully: no type checking, and uses the arguments
+ * multiple times. Use for obvious constants only.
+ */
+#define MIN_T(type, a, b) __cmp((type)(a), (type)(b), <)
+#define MAX_T(type, a, b) __cmp((type)(a), (type)(b), >)
+
 #endif	/* _LINUX_MINMAX_H */

@@ -41,6 +41,14 @@ struct ctl_dir;
 #define SYSCTL_ZERO	((void *)&sysctl_vals[0])
 #define SYSCTL_ONE	((void *)&sysctl_vals[1])
 #define SYSCTL_INT_MAX	((void *)&sysctl_vals[2])
+/* appended, so that the indices above keep their meaning */
+#define SYSCTL_NEG_ONE		((void *)&sysctl_vals[3])
+#define SYSCTL_TWO		((void *)&sysctl_vals[4])
+#define SYSCTL_FOUR		((void *)&sysctl_vals[5])
+#define SYSCTL_ONE_HUNDRED	((void *)&sysctl_vals[6])
+#define SYSCTL_TWO_HUNDRED	((void *)&sysctl_vals[7])
+#define SYSCTL_ONE_THOUSAND	((void *)&sysctl_vals[8])
+#define SYSCTL_THREE_THOUSAND	((void *)&sysctl_vals[9])
 
 extern const int sysctl_vals[];
 
@@ -51,6 +59,8 @@ int proc_dostring(struct ctl_table *, int, void *, size_t *, loff_t *);
 int proc_dointvec(struct ctl_table *, int, void *, size_t *, loff_t *);
 int proc_douintvec(struct ctl_table *, int, void *, size_t *, loff_t *);
 int proc_dointvec_minmax(struct ctl_table *, int, void *, size_t *, loff_t *);
+int proc_dou8vec_minmax(struct ctl_table *table, int write, void *buffer,
+			size_t *lenp, loff_t *ppos);
 int proc_douintvec_minmax(struct ctl_table *table, int write, void *buffer,
 		size_t *lenp, loff_t *ppos);
 int proc_dointvec_jiffies(struct ctl_table *, int, void *, size_t *, loff_t *);

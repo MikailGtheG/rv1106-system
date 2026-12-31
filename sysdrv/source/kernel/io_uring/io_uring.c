@@ -10127,6 +10127,11 @@ static int io_allocate_scq_urings(struct io_ring_ctx *ctx,
 	return 0;
 }
 
+bool io_is_uring_fops(struct file *file)
+{
+	return file->f_op == &io_uring_fops;
+}
+
 static int io_uring_install_fd(struct io_ring_ctx *ctx, struct file *file)
 {
 	int ret, fd;
