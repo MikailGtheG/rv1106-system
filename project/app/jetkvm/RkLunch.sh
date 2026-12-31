@@ -147,21 +147,8 @@ post_chk()
 
 rcS
 
-zram_init()
-{
-	# Small compressed swap as an out-of-memory reserve, not as extra RAM.
-	[ -b /dev/zram0 ] || return 0
-	echo 32M > /sys/block/zram0/disksize || return 0
-	mkswap /dev/zram0 > /dev/null && swapon -p 100 /dev/zram0
-	# Only swap under real memory pressure to keep video latency stable
-	echo 10 > /proc/sys/vm/swappiness
-	echo 0 > /proc/sys/vm/page-cluster
-}
-
 # echo 0 > /sys/devices/platform/rkcif-mipi-lvds/is_use_dummybuf
 
 echo 1 > /proc/sys/vm/overcommit_memory
-
-zram_init
 
 post_chk &
