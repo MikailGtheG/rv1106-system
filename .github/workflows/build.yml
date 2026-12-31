@@ -29,7 +29,7 @@ jobs:
             device-tree-compiler \
             gperf g++-multilib gcc-multilib \
             libnl-3-dev libdbus-1-dev libelf-dev libmpc-dev dwarves \
-            zip
+            zip lz4
       - name: Get build version
         run: |
           export BUILD_VERSION=$(cat VERSION)
