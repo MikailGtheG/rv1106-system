@@ -83,6 +83,22 @@ network_init()
   )
 }
 
+core_dump_init()
+{
+	# Core dumps contain process memory (session tokens, keys) and can fill
+	# /userdata, so they are only written while developer mode is enabled.
+	# Must run after /userdata is mounted; children inherit the limit.
+	if [ -f /userdata/jetkvm/devmode.enable ]; then
+		ulimit -c unlimited
+		# No PID in the name: a new dump replaces the previous one
+		echo "/data/core-%e" > /proc/sys/kernel/core_pattern
+	else
+		ulimit -c 0
+		# Remove dumps left behind by earlier firmware versions
+		rm -f /userdata/core-*
+	fi
+}
+
 post_chk()
 {
 	#TODO: ensure /userdata mount done
@@ -95,6 +111,8 @@ post_chk()
 		fi
 		sleep .1
 	done
+
+	core_dump_init
 
 	# if ko exist, install ko first
 	default_ko_dir=/ko
@@ -129,8 +147,6 @@ post_chk()
 
 rcS
 
-ulimit -c unlimited
-echo "/data/core-%p-%e" > /proc/sys/kernel/core_pattern
 # echo 0 > /sys/devices/platform/rkcif-mipi-lvds/is_use_dummybuf
 
 echo 1 > /proc/sys/vm/overcommit_memory
